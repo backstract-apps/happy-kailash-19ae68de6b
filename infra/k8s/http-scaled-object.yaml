@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: happy-kailash-19ae68de6b-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-1fce73-coll-f1f585a2eff240cca9960b8dcbff9dc7/ # e.g. /infallible-naveen-... happy-kailash-19ae68de6b/
+  scaleTargetRef:
+    name: happy-kailash-19ae68de6b-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: happy-kailash-19ae68de6b-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
